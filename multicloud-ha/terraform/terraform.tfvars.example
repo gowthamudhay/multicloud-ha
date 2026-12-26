@@ -1,0 +1,4 @@
+azure_subscription_id = "00000000-0000-0000-0000-000000000000"
+ssh_public_key        = "ssh-rsa AAAA... you@example.com"
+hosted_zone_id        = "Z0000000000000"
+record_name           = "app.example.com"

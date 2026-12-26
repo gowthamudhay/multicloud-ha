@@ -1,0 +1,4 @@
+bucket       = "your-terraform-state-bucket"
+key          = "multicloud-ha/terraform.tfstate"
+region       = "eu-west-2"
+use_lockfile = true

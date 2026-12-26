@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+mkdir -p /opt/app
+echo '${app_b64}' | base64 -d > /opt/app/app.py
+
+cat > /etc/systemd/system/app.service <<UNIT
+[Unit]
+Description=HA demo app
+After=network.target
+
+[Service]
+Environment=CLOUD_NAME=${cloud}
+Environment=PORT=80
+ExecStart=/usr/bin/python3 /opt/app/app.py
+Restart=always
+DynamicUser=yes
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now app
